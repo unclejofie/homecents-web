@@ -16,7 +16,7 @@ const plans = [
   },
   {
     name: "Premium",
-    price: "$5.99/mo",
+    price: "$3.99/mo",
     detail: "Family sharing, unlimited receipt scans, invite household members",
     tint: "bg-lavender-soft",
   },

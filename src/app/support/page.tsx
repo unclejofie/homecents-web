@@ -50,7 +50,7 @@ export default function Support() {
             <p className="text-slate-600 text-sm">
               <strong>Free</strong> — local budgeting on one device with 5 lifetime receipt scans.{" "}
               <strong>Basic</strong> ($1.99/mo or $14.99/yr) — cloud sync and multi-device access with
-              5 scans per month. <strong>Premium</strong> ($5.99/mo or $59.99/yr) — family sharing,
+              5 scans per month. <strong>Premium</strong> ($3.99/mo or $39.99/yr) — family sharing,
               unlimited receipt scans, and household invites. Manage subscriptions in the app under
               Settings or through your Apple ID.
             </p>
