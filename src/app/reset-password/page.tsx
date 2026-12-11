@@ -38,17 +38,17 @@ export default function ResetPassword() {
 
   return (
     <div className="max-w-md mx-auto px-4 py-16">
-      <div className="bg-white rounded-2xl p-8 shadow-sm">
-        <h1 className="text-2xl font-bold text-amber-800 mb-2 text-center">
+      <div className="bg-white rounded-3xl border border-line p-8 shadow-sm">
+        <h1 className="text-2xl font-bold text-ink mb-2 text-center">
           Reset Your Password
         </h1>
-        <p className="text-gray-600 text-center mb-8">
+        <p className="text-slate-600 text-center mb-8">
           Enter your email address and we'll send you a link to reset your password.
         </p>
 
         <form onSubmit={handleSubmit}>
           <div className="mb-4">
-            <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
+            <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-2">
               Email Address
             </label>
             <input
@@ -56,7 +56,7 @@ export default function ResetPassword() {
               id="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none transition"
+              className="w-full px-4 py-3 rounded-xl border border-line focus:border-mint focus:ring-2 focus:ring-mint/40 outline-none transition"
               placeholder="you@example.com"
               disabled={status === "loading"}
             />
@@ -77,15 +77,15 @@ export default function ResetPassword() {
           <button
             type="submit"
             disabled={status === "loading"}
-            className="w-full bg-amber-600 text-white py-3 rounded-xl font-semibold hover:bg-amber-700 transition disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full bg-brand text-white py-3 rounded-xl font-semibold hover:bg-ink transition disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {status === "loading" ? "Sending..." : "Send Reset Link"}
           </button>
         </form>
 
-        <p className="text-center text-sm text-gray-500 mt-6">
+        <p className="text-center text-sm text-slate-500 mt-6">
           Remember your password?{" "}
-          <span className="text-amber-600">Open the Home Cents app to sign in.</span>
+          <span className="text-brand">Open the Home Cents app to sign in.</span>
         </p>
       </div>
     </div>
