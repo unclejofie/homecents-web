@@ -12,7 +12,7 @@ type AppStoreLinkProps = {
 
 export default function AppStoreLink({
   label,
-  className = "inline-block bg-amber-600 text-white px-8 py-3 rounded-full font-semibold hover:bg-amber-700 transition",
+  className = "inline-block rounded-full bg-brand px-8 py-3.5 font-semibold text-white shadow-sm transition hover:bg-ink focus:outline-none focus-visible:ring-4 focus-visible:ring-mint/40",
   showPendingNote = false,
 }: AppStoreLinkProps) {
   const isDirectListing = hasDirectAppStoreListing();
@@ -30,7 +30,7 @@ export default function AppStoreLink({
         {buttonLabel}
       </a>
       {showPendingNote && !isDirectListing ? (
-        <p className="text-sm text-gray-500 mt-4 max-w-md mx-auto">
+        <p className="mx-auto mt-4 max-w-md text-sm text-slate-500">
           {APP_SHORT_NAME} is on the App Store. Search for{" "}
           <strong>Home Cents Family Budgeting</strong> if the button does not open
           the listing yet.

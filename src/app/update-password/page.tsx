@@ -61,11 +61,11 @@ export default function UpdatePassword() {
 
   return (
     <div className="max-w-md mx-auto px-4 py-16">
-      <div className="bg-white rounded-2xl p-8 shadow-sm">
-        <h1 className="text-2xl font-bold text-amber-800 mb-2 text-center">
+      <div className="bg-white rounded-3xl border border-line p-8 shadow-sm">
+        <h1 className="text-2xl font-bold text-ink mb-2 text-center">
           Set New Password
         </h1>
-        <p className="text-gray-600 text-center mb-8">
+        <p className="text-slate-600 text-center mb-8">
           Enter your new password below.
         </p>
 
@@ -73,14 +73,14 @@ export default function UpdatePassword() {
           <div className="text-center">
             <div className="text-5xl mb-4">✅</div>
             <p className="text-green-700 mb-4">{message}</p>
-            <p className="text-gray-600 text-sm">
+            <p className="text-slate-600 text-sm">
               You can close this page and open the Home Cents app.
             </p>
           </div>
         ) : (
           <form onSubmit={handleSubmit}>
             <div className="mb-4">
-              <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
+              <label htmlFor="password" className="block text-sm font-medium text-slate-700 mb-2">
                 New Password
               </label>
               <input
@@ -88,14 +88,14 @@ export default function UpdatePassword() {
                 id="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none transition"
+                className="w-full px-4 py-3 rounded-xl border border-line focus:border-mint focus:ring-2 focus:ring-mint/40 outline-none transition"
                 placeholder="••••••••"
                 disabled={status === "loading"}
               />
             </div>
 
             <div className="mb-4">
-              <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-700 mb-2">
+              <label htmlFor="confirmPassword" className="block text-sm font-medium text-slate-700 mb-2">
                 Confirm Password
               </label>
               <input
@@ -103,7 +103,7 @@ export default function UpdatePassword() {
                 id="confirmPassword"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none transition"
+                className="w-full px-4 py-3 rounded-xl border border-line focus:border-mint focus:ring-2 focus:ring-mint/40 outline-none transition"
                 placeholder="••••••••"
                 disabled={status === "loading"}
               />
@@ -118,7 +118,7 @@ export default function UpdatePassword() {
             <button
               type="submit"
               disabled={status === "loading"}
-              className="w-full bg-amber-600 text-white py-3 rounded-xl font-semibold hover:bg-amber-700 transition disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full bg-brand text-white py-3 rounded-xl font-semibold hover:bg-ink transition disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {status === "loading" ? "Updating..." : "Update Password"}
             </button>
