@@ -11,7 +11,9 @@ import { otpType, parseAuthLink, type AuthLink } from "@/lib/authLink";
  * Supabase already confirmed), it shows the plain welcome line.
  */
 export default function ConfirmEmail() {
-  const [link, setLink] = useState<AuthLink | null>(null);
+  // undefined until the address has been read, so a link with a code never
+  // flashes the "already verified" line first.
+  const [link, setLink] = useState<AuthLink | null | undefined>(undefined);
   const [status, setStatus] = useState<"idle" | "loading" | "done" | "error">("idle");
 
   useEffect(() => {
@@ -30,10 +32,15 @@ export default function ConfirmEmail() {
       setStatus("error");
       return;
     }
-    await supabase.auth.signOut();
+    // Only clears this page's session; the person stays signed in elsewhere.
+    await supabase.auth.signOut({ scope: "local" });
     window.history.replaceState(null, "", window.location.pathname);
     setStatus("done");
   };
+
+  if (link === undefined) {
+    return <p className="text-slate-600" aria-busy="true">&nbsp;</p>;
+  }
 
   if (!link || status === "done") {
     return (
