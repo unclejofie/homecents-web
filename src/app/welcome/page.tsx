@@ -1,4 +1,5 @@
 import AppStoreLink from "@/components/AppStoreLink";
+import ConfirmEmail from "@/components/ConfirmEmail";
 
 export default function Welcome() {
   return (
@@ -7,9 +8,7 @@ export default function Welcome() {
         <h1 className="text-3xl font-bold text-ink mb-4">
           Welcome to Home Cents!
         </h1>
-        <p className="text-slate-600">
-          Your email has been verified. You&apos;re all set to start budgeting!
-        </p>
+        <ConfirmEmail />
       </div>
 
       <div className="bg-white rounded-3xl border border-line p-8 shadow-sm mb-8">

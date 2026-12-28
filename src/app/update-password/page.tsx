@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { supabase } from "@/lib/supabase";
+import { parseAuthLink, type AuthLink } from "@/lib/authLink";
 
 export default function UpdatePassword() {
   const [password, setPassword] = useState("");
@@ -9,13 +10,15 @@ export default function UpdatePassword() {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [message, setMessage] = useState("");
 
+  // The reset email links here with a one-time code (?token_hash=...&type=recovery).
+  // It is checked only when the person presses Update Password, so a mail
+  // scanner that opens the link can't use it up. Older links that arrive with a
+  // session in the address still work through supabase-js on its own.
+  const [link, setLink] = useState<AuthLink | null>(null);
+  const [verified, setVerified] = useState(false);
+
   useEffect(() => {
-    // Check if we have a valid session from the email link
-    supabase.auth.onAuthStateChange((event) => {
-      if (event === "PASSWORD_RECOVERY") {
-        // User clicked the recovery link
-      }
-    });
+    setLink(parseAuthLink(window.location.search, ["recovery"]));
   }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -42,6 +45,16 @@ export default function UpdatePassword() {
     setStatus("loading");
 
     try {
+      if (link && !verified) {
+        const { error: verifyError } = await supabase.auth.verifyOtp({
+          token_hash: link.tokenHash,
+          type: "recovery",
+        });
+        if (verifyError) throw verifyError;
+        setVerified(true);
+        window.history.replaceState(null, "", window.location.pathname);
+      }
+
       const { error } = await supabase.auth.updateUser({
         password: password,
       });
